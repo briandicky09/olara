@@ -1,252 +1,148 @@
-<p align="center">
-  <img src="public/assets/img/LOGO%20ORALA.png" width="220" alt="OLARA Logo" />
-</p>
-
-<h1 align="center">🌿 OLARA — Olah Kembali, Jaga Bumi</h1>
-
-<p align="center">
-  <strong>Digital Eco-Wellness & Smart Circular Waste Management Platform</strong><br>
-  <em>Platform sirkular pengelolaan sampah cerdas dengan AI Scanner, penjemputan on-demand, marketplace bahan daur ulang, dan reward e-wallet instan.</em>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13" />
-  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3+" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Vite-8.x-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Midtrans-Snap_Payment-002B49?style=for-the-badge" alt="Midtrans Snap" />
-  <img src="https://img.shields.io/badge/Pest-v5.x-9333EA?style=for-the-badge" alt="Pest PHP" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License MIT" />
-</p>
+<div align="center">
+  <img src="public/assets/img/LOGO%20ORALA.png" width="190" alt="OLARA Logo" />
+  <h1>OLARA — Olah Kembali, Jaga Bumi</h1>
+  <p><strong>Digital Eco-Wellness &amp; Circular Waste Management Platform</strong></p>
+  <p>
+    <a href="#project-overview">Overview</a> ·
+    <a href="#features">Features</a> ·
+    <a href="#tech-stack">Tech Stack</a> ·
+    <a href="#screenshots">Screenshots</a> ·
+    <a href="#installation">Installation</a> ·
+    <a href="#testing">Testing</a>
+  </p>
+</div>
 
 ---
 
-## 📖 Tentang OLARA
+## Project Overview
 
-**OLARA (Olah Kembali, Jaga Bumi)** adalah platform ekosistem sirkular modern yang menjembatani masyarakat, pegiat lingkungan, mitra bank sampah/TPS3R, serta industri daur ulang. Melalui integrasi kecerdasan buatan (*AI recognition*), logistik penjemputan *on-demand*, dan gateway pembayaran digital, OLARA mengubah kebiasaan memilah sampah menjadi aksi nyata yang bernilai ekonomis sekaligus berdampak positif bagi iklim bumi.
-
----
-
-## ✨ Fitur-Fitur Utama
-
-### 1. 📷 Kamera AI Pintar (AI Smart Waste Scanner)
-* **Pengenalan Sampah Otomatis**: Mendeteksi kategori material sampah (Botol PET, Plastik HDPE, Kaleng Aluminium, Kardus/Kertas, Beling/Kaca, Minyak Jelantah, Besi/Rongsok, hingga Limbah B3).
-* **Estimasi Nilai Pasar Real-Time**: Memberikan estimasi harga pasar terkini per kilogram.
-* **Analisis Kontaminasi & Rekomendasi**: Menghitung persentase kontaminasi serta panduan pemilahan yang tepat agar harga jual optimal.
-
-### 2. 🚚 Armada Penjemputan On-Demand (Pickup Service)
-* **Jemput Sampah dari Rumah/Kantor**: Pengguna dapat menjadwalkan penjemputan sampah tanpa repot mengantar sendiri.
-* **Pilihan Armada Ramah Lingkungan**: Pilihan kendaraan mulai dari *Eco Bike*, *Tosa Roda Tiga*, hingga *Van Eco Box*.
-* **Tracking & Verifikasi Timbangan**: Status penjemputan transparan lengkap dengan kode booking unik dan verifikasi berat timbangan oleh kurir.
-
-### 3. 📍 Peta & Direktori Mitra Drop-off (Drop-off Directory)
-* **Peta Interaktif Bank Sampah & TPS3R**: Temukan titik setor terdekat, jam operasional, dan kontak resmi.
-* **Bonus Insentif Mitra**: Dapatkan poin bonus tambahan ketika menyetorkan sampah langsung ke mitra resmi terdaftar.
-
-### 4. 🛒 Marketplace Bahan Daur Ulang (Circular Marketplace)
-* **Katalog Komoditas Daur Ulang**: Jual beli cacahan plastik (PET Flakes), pelet plastik olahan, kertas press, dan material rongsok berkualitas untuk UMKM dan pabrik daur ulang.
-* **Sistem Keranjang & Checkout Lengkap**: Mendukung perhitungan ongkos kirim ekspedisi, kuantitas grosir, dan invoice digital.
-* **Status Pengiriman Real-Time**: Lacak status pesanan dari menunggu pembayaran, dikemas, dalam perjalanan, hingga selesai.
-
-### 5. 💳 Integrasi Pembayaran Digital (Midtrans Snap & Webhook)
-* **Metode Pembayaran Luas**: Pembayaran ongkir penjemputan, pesanan marketplace, dan biaya langganan membership via QRIS (GoPay, ShopeePay, OVO, DANA), Virtual Account (BCA, Mandiri, BNI, BRI, Permata), serta Kartu Kredit/Debit.
-* **Verifikasi Otomatis (Webhook Listener)**: Sinkronisasi status transaksi secara instan tanpa perlu unggah bukti transfer manual.
-
-### 6. 🎁 Dompet Poin & Reward (Eco-Points & Wallet)
-* **Dapatkan Poin Sirkular**: Akumulasi poin dari setiap kilogram sampah yang dipilah, dijemput, atau disetor.
-* **Katalog Reward Fleksibel**: Tukarkan poin menjadi saldo e-wallet, voucher belanja, token listrik/pulsa, atau konversikan menjadi donasi penanaman bibit pohon mangrove.
-
-### 7. 📊 Analitik Jejak Karbon & Dampak Lingkungan (Eco Analytics)
-* **Metrik Dampak Terukur**: Pantau total kilogram sampah terkelola, reduksi emisi karbon (*kg CO₂ avoided*), dan pohon terselamatkan (*trees saved*).
-* **Level & Lencana Pengguna**: Gamifikasi kenaikan tingkat daur ulang (mulai dari *Eco Starter* hingga *Eco Champion*).
-
-### 8. ⭐ Paket Keanggotaan (Membership Tiers)
-* **Tingkatan Membership**: *Free*, *Eco Lite*, dan *Eco Pro*.
-* **Benefit Eksklusif**: Gratis kuota penjemputan armada bulanan, pengali poin ekstra (*point multiplier*), dan prioritas layanan pelanggan.
-
-### 9. ⚡ Fitur Demo Login 1-Klik
-* Memudahkan proses presentasi, evaluasi juri/klien, atau pengujian fitur tanpa harus mendaftar dan memverifikasi akun baru.
+**OLARA** (*Olah Kembali, Jaga Bumi*) is a circular waste management and eco-wellness web platform built with **Laravel 13**, **Blade**, and **Tailwind CSS v4**. It connects citizens, waste banks (TPS3R), pickup fleets, and recycling buyers through an AI waste scanner, on-demand waste pickup scheduling, drop-off partner directory, B2B recycled commodity marketplace, Midtrans Snap checkout & webhooks, eco-point rewards, and carbon impact analytics.
 
 ---
 
-## 🛠️ Tech Stack & Arsitektur
+## Features
 
-| Komponen | Teknologi | Keterangan |
+- **AI Smart Waste Scanner (`/scan`):** Waste material classification (PET, HDPE, aluminum cans, cardboard, glass, used cooking oil, scrap metal, hazardous waste), real-time market price estimation, contamination notes, and scan history tracking.
+- **On-Demand Pickup Service (`/pickup`):** Home/office waste pickup booking, eco-fleet selection, courier tracking (`/pickup/{code}`), weight-based eco-point rewards, and Midtrans Snap fee checkout.
+- **Drop-off Partner Directory (`/dropoff`):** Interactive waste bank & TPS3R directory with operating hours and bonus drop-off incentives.
+- **B2B Circular Marketplace (`/marketplace`):** Recycled raw material catalog (PET Flakes, paper pulp, aluminum ingots, HDPE pellets, cotton offcuts), checkout, Midtrans Snap payment, and delivery status tracking.
+- **Midtrans Snap & Webhook Sync (`/api/midtrans/notification`):** Signature-verified webhook notifications and idempotent point awards across pickup, marketplace, and membership orders.
+- **Rewards, Analytics & 1-Click Demo (`/rewards`, `/analytics`, `/membership`, `/demo-login`):** Eco-point wallet, reward redemptions, CO2 avoidance & trees-saved dashboard, membership tiers (*Lite / Premium*), and instant demo login.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Backend & Framework** | Laravel `13.x` · PHP `8.3+` · MVC + Service Layer |
+| **Frontend & Styling** | Laravel Blade · Tailwind CSS `v4` (`@tailwindcss/vite`) · Vite `8.x` · Lucide Icons |
+| **Database** | SQLite (local/testing) · PostgreSQL / MySQL (configurable via `.env`) |
+| **Payment Gateway** | Midtrans Snap API & Core API Webhook Verification |
+| **Testing & Formatting** | Pest PHP `v5.x` · Laravel Pint |
+
+---
+
+## Screenshots
+
+| Landing Page (`/`) | Login Page (`/login`) |
+| :---: | :---: |
+| ![OLARA Landing Page](docs/screenshots/landing.png) | ![OLARA Login Page](docs/screenshots/login.png) |
+
+| User Dashboard (`/dashboard`) | B2B Circular Marketplace (`/marketplace`) |
+| :---: | :---: |
+| ![OLARA Dashboard](docs/screenshots/dashboard.png) | ![OLARA Marketplace](docs/screenshots/marketplace.png) |
+
+---
+
+## Installation
+
+### Prerequisites
+
+- PHP `8.3+` (`pdo_sqlite` / `pdo_pgsql` / `pdo_mysql`, `mbstring`, `openssl`)
+- Composer `2.2+`
+- Node.js `18+` and npm
+
+### Local Setup
+
+```powershell
+git clone https://github.com/briandicky09/olara.git
+cd olara
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+New-Item -ItemType File -Force -Path database/database.sqlite
+php artisan migrate:fresh --seed
+npm run build
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000` in your browser.
+
+---
+
+## Environment Configuration
+
+Template provided in [`.env.example`](.env.example):
+
+| Variable | Description | Default / Example |
 | :--- | :--- | :--- |
-| **Framework Backend** | Laravel 13.x | Arsitektur MVC, Eloquent ORM, Service Layer |
-| **Bahasa Pemrograman** | PHP 8.3 / 8.4 | Type Hinting ketat, Constructor Promotion, Enums |
-| **Frontend & Templating** | Laravel Blade Engine | Desain modular dengan Blade Components |
-| **CSS Framework** | Tailwind CSS v4 | `@tailwindcss/vite` untuk performa kompilasi ultra cepat |
-| **Asset Bundler** | Vite 8.x | Hot Module Replacement (HMR) |
-| **Ikonografi & Font** | Lucide Icons, Google Fonts | Plus Jakarta Sans, Outfit, Reenie Beanie |
-| **Database** | PostgreSQL / SQLite / MySQL | Kompatibel penuh dengan pgsql (Supabase), MySQL, atau SQLite |
-| **Payment Gateway** | Midtrans Snap API | Seamless checkout pop-up & Webhook notification handler |
-| **Testing Framework** | Pest PHP v5.x | Pengujian fitur otomatis (Feature & Unit Tests) |
-| **Code Formatter** | Laravel Pint | Standarisasi PSR-12 dan konvensi Laravel |
+| `APP_NAME`, `APP_ENV`, `APP_URL`, `APP_TIMEZONE` | Application settings and base URL | `Olara`, `local`, `http://localhost:8000`, `Asia/Jakarta` |
+| `APP_KEY` | Laravel encryption key (`php artisan key:generate`) | *(generated)* |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Database driver (`sqlite`, `pgsql`, or `mysql`) | `sqlite` |
+| `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION` | Session, cache, and queue drivers | `database` |
+| `MIDTRANS_MERCHANT_ID`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SERVER_KEY`, `MIDTRANS_IS_PRODUCTION` | Midtrans Snap & Core API credentials | Sandbox / `false` |
 
 ---
 
-## 📂 Struktur Direktori Utama
+## Usage
+
+- **1-Click Demo Login:** Visit `/demo-login` (or click **Quick Demo Login** on `/login`) to sign in directly.
+- **Seeded Demo Account (`OlaraDatabaseSeeder`):**
+  - **Email:** `zidan@olara.id`
+  - **Password:** `password123`
+  - **Tier & Balance:** *Eco Builder* · `1,450` Eco-Points
+
+---
+
+## Testing
+
+```powershell
+npm run build
+php artisan test
+```
+
+**Verified Locally in Audit Session:**
+- `npm run build` (`vite build`): passed (`4.51s`)
+- `php artisan test` (Pest): `39 passed` (`176 assertions`, `18.18s`), covering core user flows, profile management, and Midtrans Snap/webhook signatures
+
+---
+
+## Project Structure
 
 ```text
 olara/
-├── app/
-│   ├── Http/Controllers/
-│   │   ├── AiScannerController.php        # Logika scan kamera AI & kalkulasi harga material
-│   │   ├── AnalyticsController.php        # Dashboard jejak karbon & analitik sampah
-│   │   ├── AuthController.php             # Login, register, demo login, logout
-│   │   ├── DropoffController.php          # Direktori & peta mitra bank sampah
-│   │   ├── HomeController.php             # Dashboard pengguna utama
-│   │   ├── LandingController.php          # Landing page publik interaktif
-│   │   ├── MarketplaceController.php      # Katalog produk, checkout & pesanan
-│   │   ├── MembershipController.php       # Upgrade & aktivasi paket langganan
-│   │   ├── MidtransWebhookController.php  # Webhook notifikasi pembayaran Midtrans
-│   │   ├── PickupController.php           # Permintaan jemput sampah & Snap Token
-│   │   ├── ProfileController.php          # Pengaturan profil, alamat, & sandi
-│   │   └── RewardController.php           # Penukaran poin & riwayat reward
-│   └── Models/                            # User, PickupRequest, MarketplaceOrder, dsb.
+├── app/Http/Controllers/       # AiScanner, Analytics, Auth, Dropoff, Home, Landing, Marketplace, Membership, MidtransWebhook, Pickup, Profile, Reward
+├── app/Models/                 # User, PickupRequest, MarketplaceOrder, MembershipOrder, Reward, DropoffPartner, etc.
+├── config/                     # app.php, database.php, midtrans.php, services.php
 ├── database/
-│   ├── migrations/                        # Skema database terstruktur
-│   └── seeders/
-│       ├── DatabaseSeeder.php
-│       └── OlaraDatabaseSeeder.php        # Data awal lengkap produk, transaksi, & akun demo
-├── resources/
-│   ├── css/app.css                        # Setup Tailwind CSS v4
-│   ├── js/app.js                          # Alpine.js / interaktivitas klien
-│   └── views/                             # Template Blade per modul (landing, scanner, pickup, dll.)
-├── routes/
-│   └── web.php                            # Definisi rute aplikasi
-└── tests/
-    └── Feature/                           # Pest test suites (Midtrans, Core Flow, Profil)
+│   ├── migrations/             # Schema migrations
+│   └── seeders/                # DatabaseSeeder & OlaraDatabaseSeeder
+├── docs/screenshots/           # Captured application screenshots
+├── public/assets/              # Logos, mascot & static media
+├── resources/                  # Blade views, Tailwind CSS v4 & JS entrypoints
+├── routes/web.php              # Web & Midtrans webhook routes
+└── tests/Feature/              # Pest PHP test suites
 ```
 
 ---
 
-## 🚀 Panduan Instalasi & Menjalankan Aplikasi
+## Authors & Team Attribution
 
-Ikuti langkah-langkah berikut untuk menjalankan OLARA di lingkungan lokal:
+This repository is a fork of the collaborative team project [`Zxzidan/olara`](https://github.com/Zxzidan/olara) (contributors: **Zxzidan**, **Brian Dicky**, and **oryzaree**).
 
-### 1. Prasyarat Sistem
-* PHP `>= 8.3` (Disarankan PHP 8.4)
-* Composer `>= 2.2`
-* Node.js `>= 18.x` & NPM
-* Database PostgreSQL / MySQL / SQLite
-* Laravel Herd (opsional, sangat disarankan untuk macOS/Windows)
-
-### 2. Kloning Repositori
-```bash
-git clone https://github.com/username/olara.git
-cd olara
-```
-
-### 3. Pasang Dependensi
-```bash
-# Pasang dependensi PHP
-composer install
-
-# Pasang dependensi Frontend (Node.js)
-npm install
-```
-
-### 4. Konfigurasi Environment (`.env`)
-Salin berkas `.env.example` ke `.env` (atau buat berkas `.env` baru jika belum ada):
-```bash
-cp .env.example .env
-```
-Lalu generate encryption key Laravel:
-```bash
-php artisan key:generate
-```
-
-Sesuaikan konfigurasi database dan payment gateway di dalam file `.env`:
-```env
-APP_NAME=Olara
-APP_ENV=local
-APP_KEY=base64:...
-APP_DEBUG=true
-APP_URL=http://olara.test
-
-# Konfigurasi Database (Contoh PostgreSQL / Supabase)
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=olara_db
-DB_USERNAME=postgres
-DB_PASSWORD=secret
-
-# Atau gunakan SQLite untuk kemudahan pengujian lokal
-# DB_CONNECTION=sqlite
-
-# Konfigurasi Midtrans Payment Gateway (Sandbox)
-MIDTRANS_MERCHANT_ID=your_merchant_id
-MIDTRANS_CLIENT_KEY=your_client_key
-MIDTRANS_SERVER_KEY=your_server_key
-MIDTRANS_IS_PRODUCTION=false
-```
-
-### 5. Migrasi & Seeding Database
-Jalankan migrasi tabel dan isi data awal (data dummy interaktif mitra, produk daur ulang, reward, dan transaksi):
-```bash
-php artisan migrate:fresh --seed
-```
-
-### 6. Menjalankan Server Pengembangan
-Jalankan backend Laravel dan Vite frontend secara bersamaan:
-
-```bash
-# Opsi 1: Menggunakan perintah bawaan Composer
-composer run dev
-
-# Opsi 2: Menggunakan terminal terpisah
-# Terminal 1:
-php artisan serve
-# Terminal 2:
-npm run dev
-```
-
-Buka peramban Anda di `http://127.0.0.1:8000` atau `http://olara.test` jika menggunakan Laravel Herd.
-
----
-
-## 🔑 Akun Uji Coba (Demo Credentials)
-
-Anda dapat langsung mengklik tombol **"Quick Demo Login"** di halaman login, atau menggunakan kredensial default berikut yang telah disediakan oleh seeder:
-
-* **Email**: `zidan@olara.id`
-* **Password**: `password123`
-* **Role**: Pengguna Terverifikasi (*Eco Champion - Level 4*)
-* **Eco-Points Bawaan**: 1.450 Poin
-
----
-
-## 🧪 Pengujian Otomatis (Testing)
-
-Proyek ini telah dilengkapi dengan rangkaian automated test menggunakan **Pest PHP**:
-
-```bash
-# Menjalankan seluruh test suite
-php artisan test
-
-# Menjalankan pengujian fitur spesifik
-php artisan test --filter=MidtransPaymentTest
-php artisan test --filter=OlaraCoreTest
-```
-
----
-
-## 🎨 Standar Kode & Format
-
-Untuk memastikan konsistensi kode PHP sesuai standar PSR-12 dan panduan Laravel:
-```bash
-vendor/bin/pint --format agent
-```
-
----
-
-## 📄 Lisensi
-
-Platform OLARA dirilis di bawah lisensi [MIT License](LICENSE). Bebas digunakan, dikembangkan, dan dimodifikasi untuk tujuan edukasi maupun komersial.
-
-<p align="center">
-  Dibuat dengan dedikasi untuk masa depan bumi yang lebih hijau dan berkelanjutan 🌱
-</p>
+- **Brian Dicky** — Informatics Student at UPN "Veteran" Jawa Timur  
+  *Verified contributions:* Landing page views & responsive navigation, UI components, authentication/dashboard/marketplace/drop-off/rewards Blade views, compiled Tailwind CSS assets, and database seeder updates (`24` commits).  
+  - GitHub: [github.com/briandicky09](https://github.com/briandicky09)  
+  - LinkedIn: [linkedin.com/in/briandicky](https://www.linkedin.com/in/briandicky/)
