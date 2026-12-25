@@ -197,6 +197,41 @@ test('midtrans webhook notification rejects invalid signature', function () {
     $response->assertStatus(403);
 });
 
+test('midtrans webhook does not downgrade an already paid marketplace order', function () {
+    $order = MarketplaceOrder::create([
+        'order_number' => 'ORD-202612-LOCKED',
+        'user_id' => $this->user->id,
+        'items' => [['name' => 'PET Flakes', 'qty_kg' => 50, 'total' => 200000]],
+        'shipping_address' => 'Jl. Merdeka No 1',
+        'subtotal' => 200000,
+        'ppn_amount' => 20000,
+        'shipping_fee' => 45000,
+        'grand_total' => 265000,
+        'payment_method' => 'Midtrans',
+        'payment_status' => 'paid',
+        'points_earned' => 20,
+    ]);
+
+    $orderId = $order->order_number;
+    $statusCode = '200';
+    $grossAmount = '265000.00';
+    $signatureKey = hash('sha512', $orderId.$statusCode.$grossAmount.config('midtrans.server_key'));
+
+    foreach (['expire', 'cancel', 'pending'] as $staleStatus) {
+        $this->postJson(route('midtrans.notification'), [
+            'order_id' => $orderId,
+            'status_code' => $statusCode,
+            'gross_amount' => $grossAmount,
+            'signature_key' => $signatureKey,
+            'transaction_status' => $staleStatus,
+            'payment_type' => 'qris',
+            'transaction_id' => 'stale-uuid',
+        ])->assertStatus(200);
+    }
+
+    expect($order->fresh()->payment_status)->toBe('paid');
+});
+
 test('pickup request tracking displays only pesanan dibuat when unpaid', function () {
     $pickup = PickupRequest::create([
         'pickup_code' => 'PKP-202609-UNPAID',

@@ -8,6 +8,7 @@ use App\Models\PickupRequest;
 use App\Services\MidtransService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class MidtransWebhookController extends Controller
@@ -22,7 +23,11 @@ class MidtransWebhookController extends Controller
     public function handleNotification(Request $request): JsonResponse
     {
         $payload = $request->all();
-        Log::info('Midtrans Webhook Received', $payload);
+        Log::info('Midtrans Webhook Received', [
+            'order_id' => $payload['order_id'] ?? null,
+            'transaction_status' => $payload['transaction_status'] ?? null,
+            'payment_type' => $payload['payment_type'] ?? null,
+        ]);
 
         $orderId = (string) ($payload['order_id'] ?? '');
         $statusCode = (string) ($payload['status_code'] ?? '');
@@ -64,114 +69,128 @@ class MidtransWebhookController extends Controller
 
     protected function handleMarketplaceOrder(string $orderId, bool $isSuccess, string $transactionStatus, string $paymentType, string $transactionId, array $payload): void
     {
-        $order = MarketplaceOrder::where('order_number', $orderId)->first();
-        if (! $order) {
-            Log::warning("Marketplace Order not found for Webhook: {$orderId}");
+        DB::transaction(function () use ($orderId, $isSuccess, $transactionStatus, $paymentType, $transactionId, $payload): void {
+            $order = MarketplaceOrder::where('order_number', $orderId)->lockForUpdate()->first();
+            if (! $order) {
+                Log::warning("Marketplace Order not found for Webhook: {$orderId}");
 
-            return;
-        }
+                return;
+            }
 
-        if ($isSuccess) {
-            if ($order->payment_status !== 'paid') {
+            if ($isSuccess) {
+                if ($order->payment_status !== 'paid') {
+                    $order->update([
+                        'payment_status' => 'paid',
+                        'payment_type' => $paymentType,
+                        'transaction_id' => $transactionId,
+                        'shipping_status' => 'diproses',
+                        'payment_response' => $payload,
+                    ]);
+
+                    // Award cashback points if not already awarded
+                    if ($order->points_earned > 0 && $order->user) {
+                        $order->user->addPoints(
+                            $order->points_earned,
+                            'marketplace_purchase',
+                            "Cashback Poin Pesanan {$order->order_number}"
+                        );
+                    }
+                }
+            } elseif ($order->payment_status !== 'paid' && in_array($transactionStatus, ['deny', 'expire', 'cancel'], true)) {
                 $order->update([
-                    'payment_status' => 'paid',
+                    'payment_status' => 'failed',
                     'payment_type' => $paymentType,
                     'transaction_id' => $transactionId,
-                    'shipping_status' => 'diproses',
-                    'payment_response' => $payload,
                 ]);
-
-                // Award cashback points if not already awarded
-                if ($order->points_earned > 0 && $order->user) {
-                    $order->user->addPoints(
-                        $order->points_earned,
-                        'marketplace_purchase',
-                        "Cashback Poin Pesanan {$order->order_number}"
-                    );
-                }
+            } elseif ($order->payment_status !== 'paid' && $transactionStatus === 'pending') {
+                $order->update([
+                    'payment_status' => 'pending',
+                    'payment_type' => $paymentType,
+                    'transaction_id' => $transactionId,
+                ]);
             }
-        } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {
-            $order->update([
-                'payment_status' => 'failed',
-                'payment_type' => $paymentType,
-                'transaction_id' => $transactionId,
-            ]);
-        } elseif ($transactionStatus === 'pending') {
-            $order->update([
-                'payment_status' => 'pending',
-                'payment_type' => $paymentType,
-                'transaction_id' => $transactionId,
-            ]);
-        }
+        });
     }
 
     protected function handleMembershipOrder(string $orderId, bool $isSuccess, string $transactionStatus, string $paymentType, string $transactionId): void
     {
-        $memOrder = MembershipOrder::where('order_number', $orderId)->first();
-        if (! $memOrder) {
-            Log::warning("Membership Order not found for Webhook: {$orderId}");
+        DB::transaction(function () use ($orderId, $isSuccess, $transactionStatus, $paymentType, $transactionId): void {
+            $memOrder = MembershipOrder::where('order_number', $orderId)->lockForUpdate()->first();
+            if (! $memOrder) {
+                Log::warning("Membership Order not found for Webhook: {$orderId}");
 
-            return;
-        }
+                return;
+            }
 
-        if ($isSuccess) {
-            if ($memOrder->payment_status !== 'paid') {
+            if ($isSuccess) {
+                if ($memOrder->payment_status !== 'paid') {
+                    $memOrder->update([
+                        'payment_status' => 'paid',
+                        'payment_type' => $paymentType,
+                        'transaction_id' => $transactionId,
+                        'paid_at' => now(),
+                    ]);
+
+                    $user = $memOrder->user;
+                    if ($user) {
+                        $user->update(['membership_tier' => 'premium']);
+                        $user->addPoints(100, 'membership_reward', 'Bonus Upgrade Paket OLARA Premium (+100 Eco-Points)');
+                    }
+                }
+            } elseif ($memOrder->payment_status !== 'paid' && in_array($transactionStatus, ['deny', 'expire', 'cancel'], true)) {
                 $memOrder->update([
-                    'payment_status' => 'paid',
+                    'payment_status' => 'failed',
                     'payment_type' => $paymentType,
                     'transaction_id' => $transactionId,
-                    'paid_at' => now(),
                 ]);
-
-                $user = $memOrder->user;
-                if ($user) {
-                    $user->update(['membership_tier' => 'premium']);
-                    $user->addPoints(100, 'membership_reward', 'Bonus Upgrade Paket OLARA Premium (+100 Eco-Points)');
-                }
             }
-        } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {
-            $memOrder->update([
-                'payment_status' => 'failed',
-                'payment_type' => $paymentType,
-                'transaction_id' => $transactionId,
-            ]);
-        }
+        });
     }
 
     protected function handlePickupRequest(string $orderId, bool $isSuccess, string $transactionStatus, string $paymentType, string $transactionId): void
     {
-        $pickup = PickupRequest::where('pickup_code', $orderId)->first();
-        if (! $pickup) {
-            Log::warning("Pickup Request not found for Webhook: {$orderId}");
+        DB::transaction(function () use ($orderId, $isSuccess, $transactionStatus, $paymentType, $transactionId): void {
+            $pickup = PickupRequest::where('pickup_code', $orderId)->lockForUpdate()->first();
+            if (! $pickup) {
+                Log::warning("Pickup Request not found for Webhook: {$orderId}");
 
-            return;
-        }
+                return;
+            }
 
-        if ($isSuccess) {
-            $pickup->update([
-                'payment_status' => 'paid',
-                'status' => 'driver_assigned',
-                'payment_method' => $paymentType,
-                'transaction_id' => $transactionId,
-            ]);
+            if ($isSuccess) {
+                if ($pickup->payment_status !== 'paid') {
+                    $pickup->update([
+                        'payment_status' => 'paid',
+                        'status' => 'driver_assigned',
+                        'payment_method' => $paymentType,
+                        'transaction_id' => $transactionId,
+                    ]);
+                }
 
-            // Award points based on waste weight upon payment completion (if not already awarded)
-            if (! $pickup->points_awarded && $pickup->user) {
-                $points = $pickup->points_earned > 0
-                    ? (int) $pickup->points_earned
-                    : PickupRequest::calculatePoints((float) $pickup->estimated_weight);
+                // Award points based on waste weight upon payment completion (if not already awarded)
+                if (! $pickup->points_awarded && $pickup->user) {
+                    $points = $pickup->points_earned > 0
+                        ? (int) $pickup->points_earned
+                        : PickupRequest::calculatePoints((float) $pickup->estimated_weight);
 
-                $pickup->user->addPoints(
-                    $points,
-                    'pickup_reward',
-                    "Poin Penjemputan Sampah {$pickup->pickup_code} ({$pickup->estimated_weight} kg)"
-                );
+                    $pickup->user->addPoints(
+                        $points,
+                        'pickup_reward',
+                        "Poin Penjemputan Sampah {$pickup->pickup_code} ({$pickup->estimated_weight} kg)"
+                    );
 
+                    $pickup->update([
+                        'points_earned' => $points,
+                        'points_awarded' => true,
+                    ]);
+                }
+            } elseif ($pickup->payment_status !== 'paid' && in_array($transactionStatus, ['deny', 'expire', 'cancel'], true)) {
                 $pickup->update([
-                    'points_earned' => $points,
-                    'points_awarded' => true,
+                    'payment_status' => 'failed',
+                    'payment_method' => $paymentType,
+                    'transaction_id' => $transactionId,
                 ]);
             }
-        }
+        });
     }
 }
