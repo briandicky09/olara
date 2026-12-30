@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -30,7 +31,8 @@ class MarketplaceController extends Controller
         }
 
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%'.$request->input('search').'%');
+            $search = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], (string) $request->input('search'));
+            $query->whereRaw("name LIKE ? ESCAPE '\\'", ['%'.$search.'%']);
         }
 
         $products = $query->get();
@@ -186,6 +188,7 @@ class MarketplaceController extends Controller
     public function getSnapToken(string $orderNumber): JsonResponse
     {
         $order = MarketplaceOrder::where('order_number', $orderNumber)->firstOrFail();
+        abort_unless(Auth::check() && $order->user_id === Auth::id(), 403);
 
         if ($order->isPaid()) {
             return response()->json([
@@ -261,6 +264,7 @@ class MarketplaceController extends Controller
     public function markAsPaid(Request $request, string $orderNumber): JsonResponse|RedirectResponse
     {
         $order = MarketplaceOrder::where('order_number', $orderNumber)->firstOrFail();
+        abort_unless(Auth::check() && $order->user_id === Auth::id(), 403);
 
         // Check with Midtrans Core API if possible
         $statusData = $this->midtransService->getTransactionStatus($orderNumber);
@@ -274,21 +278,29 @@ class MarketplaceController extends Controller
             || ($request->input('payment_status') === 'success');
 
         if ($isSuccess) {
-            $order->update([
-                'payment_status' => 'paid',
-                'payment_type' => $paymentType,
-                'transaction_id' => $txId ?? $order->transaction_id,
-                'shipping_status' => 'diproses',
-            ]);
+            DB::transaction(function () use ($order, $paymentType, $txId): void {
+                $lockedOrder = MarketplaceOrder::whereKey($order->id)->lockForUpdate()->firstOrFail();
+                if ($lockedOrder->payment_status === 'paid') {
+                    return;
+                }
 
-            // Award points
-            if ($order->points_earned > 0 && $order->user) {
-                $order->user->addPoints(
-                    $order->points_earned,
-                    'marketplace_purchase',
-                    "Cashback Poin Pesanan {$order->order_number}"
-                );
-            }
+                $lockedOrder->update([
+                    'payment_status' => 'paid',
+                    'payment_type' => $paymentType,
+                    'transaction_id' => $txId ?? $lockedOrder->transaction_id,
+                    'shipping_status' => 'diproses',
+                ]);
+
+                // Award points once when transitioning to paid
+                if ($lockedOrder->points_earned > 0 && $lockedOrder->user) {
+                    $lockedOrder->user->addPoints(
+                        $lockedOrder->points_earned,
+                        'marketplace_purchase',
+                        "Cashback Poin Pesanan {$lockedOrder->order_number}"
+                    );
+                }
+            });
+            $order->refresh();
         }
 
         if ($request->expectsJson()) {
@@ -308,7 +320,7 @@ class MarketplaceController extends Controller
         $user = Auth::user();
         $status = $request->input('status', 'all');
 
-        $query = $user ? $user->marketplaceOrders()->latest() : MarketplaceOrder::query()->latest();
+        $query = $user ? $user->marketplaceOrders()->latest() : MarketplaceOrder::query()->whereRaw('1 = 0');
 
         if ($status !== 'all') {
             $query->where('shipping_status', $status);
@@ -332,6 +344,7 @@ class MarketplaceController extends Controller
     public function orderDetail(string $orderNumber): View
     {
         $order = MarketplaceOrder::where('order_number', $orderNumber)->firstOrFail();
+        abort_unless(Auth::check() && $order->user_id === Auth::id(), 403);
         $user = Auth::user();
 
         return view('marketplace.order_detail', compact('order', 'user'));
@@ -340,6 +353,7 @@ class MarketplaceController extends Controller
     public function confirmDelivery(string $orderNumber): RedirectResponse
     {
         $order = MarketplaceOrder::where('order_number', $orderNumber)->firstOrFail();
+        abort_unless(Auth::check() && $order->user_id === Auth::id(), 403);
 
         $order->update([
             'status' => 'selesai',
@@ -354,6 +368,7 @@ class MarketplaceController extends Controller
     public function updateShippingStatus(Request $request, string $orderNumber): RedirectResponse
     {
         $order = MarketplaceOrder::where('order_number', $orderNumber)->firstOrFail();
+        abort_unless(Auth::check() && $order->user_id === Auth::id(), 403);
         $newStatus = $request->input('shipping_status', $request->input('status'));
 
         if (! in_array($newStatus, ['diproses', 'dikirim', 'sampai', 'selesai'])) {
